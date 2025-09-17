@@ -1,5 +1,7 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Linq;
 using dotnetapp.Data;
-using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using dotnetapp.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,7 +19,7 @@ namespace dotnetapp.Services{
         public async Task<Review>AddReviewAsync(Review review)
         {
             _context.Reviews.Add(review);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return review;
         }
    
@@ -26,10 +28,6 @@ namespace dotnetapp.Services{
             return await _context.Reviews.Include(r=>r.User).Where(u=>u.UserId==userId).ToListAsync();
         }
 
-        internal async Task GetReviewsByUserIdAsync(long userId)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
 

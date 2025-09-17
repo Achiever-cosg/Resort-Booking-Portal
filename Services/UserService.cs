@@ -73,7 +73,7 @@ namespace dotnetapp.Services
             return await _context.Users.FindAsync(userId);
         }
 
-        public async Task<User> GetUserByUserNamesync(string username)
+        public async Task<User> GetUserByUserNameAsync(string username)
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.UserName == username);
         }

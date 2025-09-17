@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore.SqlServer;
 using Microsoft.EntityFrameworkCore;
 using dotnetapp.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -9,7 +8,6 @@ using System.Text.Json.Serialization;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using dotnetapp.Services;
-using dotnetapp.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
  

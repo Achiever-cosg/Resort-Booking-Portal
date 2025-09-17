@@ -1,5 +1,8 @@
 dotnetapp/Migrations
 
+bin/
+obj/
+
 README.md
 dotnetapp/WeatherForecast.cs
 

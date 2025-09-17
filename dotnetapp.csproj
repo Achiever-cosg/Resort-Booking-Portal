@@ -27,4 +27,11 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="dotnetapp\**" />
+    <Content Remove="dotnetapp\**" />
+    <EmbeddedResource Remove="dotnetapp\**" />
+    <None Remove="dotnetapp\**" />
+  </ItemGroup>
+
 </Project>
