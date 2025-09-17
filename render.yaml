@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: resort-booking-api
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    branch: main
+    healthCheckPath: /swagger
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:8080
+      - key: JWT__Key
+        generateValue: true
+      - key: JWT__Issuer
+        value: https://resort-booking-api.onrender.com
+      - key: JWT__Audience
+        value: https://resort-booking-api.onrender.com
+      - key: JWT__Expires
+        value: 1440
+      - key: ConnectionStrings__DevConnection
+        value: Data Source=resort.db
+    buildCommand: echo "Using Docker build"
+    startCommand: echo "Using Docker start"
